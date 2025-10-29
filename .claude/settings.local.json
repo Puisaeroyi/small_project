@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(mkdir:*)",
+      "Bash(pip3 list:*)",
+      "Bash(python3 -m pip:*)",
+      "Bash(apt-get update:*)",
+      "Bash(apt-get install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3:*)",
+      "Bash(/home/silver/project/small_project/venv/bin/pip install -r /home/silver/project/small_project/requirements.txt)",
+      "Bash(/home/silver/project/small_project/venv/bin/pip install:*)",
+      "Bash(/home/silver/project/small_project/venv/bin/pip:*)",
+      "Bash(/home/silver/project/small_project/venv/bin/pytest tests/test_pdf_service.py -v)",
+      "Bash(PYTHONPATH=/home/silver/project/small_project/backend /home/silver/project/small_project/venv/bin/pytest:*)",
+      "Bash(pip install:*)",
+      "Bash(source venv/bin/activate:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(PYTHONPATH=/home/silver/project/small_project/backend python -m pytest:*)",
+      "Bash(pytest:*)",
+      "Bash(python -m mypy:*)",
+      "Bash(find:*)",
+      "Bash(source:*)",
+      "Bash(python:*)",
+      "Bash(PYTHONPATH=/home/silver/project/small_project/backend /home/silver/project/small_project/venv/bin/python:*)",
+      "Bash(curl:*)",
+      "Read(//home/silver/**)",
+      "Bash(pkill:*)",
+      "Bash(tree:*)",
+      "Bash(gh:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "human"
+  ]
+}

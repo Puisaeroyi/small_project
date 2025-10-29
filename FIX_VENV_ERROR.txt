@@ -1,0 +1,101 @@
+================================================================================
+  QUICK FIX: Virtual Environment Error
+================================================================================
+
+ERROR YOU GOT:
+"The system cannot find the path specified."
+"ERROR: Failed to activate virtual environment"
+
+================================================================================
+SOLUTION: Use the Simple Build Script
+================================================================================
+
+Instead of:
+  build_exe.bat
+
+Run this:
+  build_exe_simple.bat
+
+================================================================================
+WHY THIS WORKS
+================================================================================
+
+build_exe.bat          → Creates virtual environment (can fail on Windows)
+build_exe_simple.bat   → Installs globally (more reliable)
+
+The simple script skips the venv step that's causing your error.
+
+================================================================================
+STEP-BY-STEP
+================================================================================
+
+1. Open Command Prompt
+
+2. Navigate to project folder:
+   cd C:\path\to\small_project
+
+3. Run the simple build script:
+   build_exe_simple.bat
+
+4. Wait 5-10 minutes
+
+5. Test the exe:
+   cd dist\ShiftHandoverApp
+   ShiftHandoverApp.exe
+
+================================================================================
+WHAT TO EXPECT
+================================================================================
+
+You should see:
+✅ "Checking Python installation... Python 3.12.0"
+✅ "Upgrading pip... Successfully installed pip"
+✅ "Installing dependencies globally... Successfully installed..."
+✅ "Building executable with PyInstaller..."
+✅ "BUILD SUCCESSFUL!"
+
+If you see GTK error:
+→ Open ShiftHandoverApp.spec
+→ Line 33: Update gtk_path = 'C:/GTK3' to your GTK location
+→ Run build_exe_simple.bat again
+
+================================================================================
+VERIFICATION BEFORE RUNNING
+================================================================================
+
+Check Python is installed:
+  python --version
+
+Should show: Python 3.11.0 or higher
+
+If not:
+→ Install from https://www.python.org/downloads/
+→ Check "Add Python to PATH"
+→ Restart Command Prompt
+
+================================================================================
+ALTERNATIVE: Delete venv and Retry Original Script
+================================================================================
+
+If you want to use the original script:
+
+1. Delete venv folder:
+   rmdir /s /q venv
+
+2. Run original script:
+   build_exe.bat
+
+This creates a fresh virtual environment and might work.
+
+================================================================================
+NEED MORE HELP?
+================================================================================
+
+See: WINDOWS_BUILD_TROUBLESHOOTING.md (detailed guide)
+
+================================================================================
+
+USE THIS COMMAND NOW:
+  build_exe_simple.bat
+
+================================================================================

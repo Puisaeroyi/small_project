@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Shift Handover Form</title>
+</head>
+<body>
+  <header>
+    <h1>SHIFT HANDOVER FORM</h1>
+  </header>
+
+  <!-- General Information -->
+  <section class="general-info">
+    <h2>General Information</h2>
+    <ul class="info-list">
+      <li><strong>Date & Time of Handover:</strong> {{ form.handover_datetime | format_datetime }}</li>
+      <li>
+        <strong>Shift:</strong>
+        {% if form.shift == 'morning' %}☑{% else %}☐{% endif %} Morning (6:00-14:00)
+        {% if form.shift == 'afternoon' %}☑{% else %}☐{% endif %} Afternoon (14:00-22:00)
+        {% if form.shift == 'night' %}☑{% else %}☐{% endif %} Night (22:00-6:00)
+      </li>
+      <li><strong>Outgoing Operator:</strong> {{ form.outgoing_operator }}</li>
+      <li><strong>Incoming Operator:</strong> {{ form.incoming_operator }}</li>
+    </ul>
+  </section>
+
+  <!-- Section 1: System Status -->
+  <section class="system-status">
+    <h2>1. System Status</h2>
+    <ul class="info-list">
+      <li><strong>VMS Server Status:</strong> {{ form.vms_status }} </li>
+      <li><strong>Number of Cameras Online/Offline:</strong> {{ form.cameras_online or 0 }} / {{ form.cameras_offline or 0 }}</li>
+      <li><strong>Cameras with Issues (list camera IDs/locations):</strong> {{ form.cameras_with_issues or 'N/A' }}</li>
+      <li><strong>Network Status:</strong> {{ form.network_status }} </li>
+    </ul>
+  </section>
+
+  <!-- Section 2: Current Incidents and Alerts -->
+  <section class="incidents">
+    <h2>2. Current Incidents and Alerts</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Description</th>
+          <th>Priority</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if form.incidents and form.incidents|length > 0 %}
+          {% for incident in form.incidents %}
+          <tr>
+            <td>{{ incident.id }}</td>
+            <td>{{ incident.description }}</td>
+            <td>{{ incident.priority }}</td>
+            <td>{{ incident.status }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="4" style="text-align: center; color: #666;">No incidents to report</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 3: Client Directives & Special Requests -->
+  <section class="directives">
+    <h2>3. Client Directives & Special Requests</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Client / Contact Person</th>
+          <th>Request / Directive Details</th>
+          <th>Due By / Duration</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if form.client_directives and form.client_directives|length > 0 %}
+          {% for directive in form.client_directives %}
+          <tr>
+            <td>{{ directive.client }}</td>
+            <td>{{ directive.request_details }}</td>
+            <td>{{ directive.due_by }}</td>
+            <td>{{ directive.status }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="4" style="text-align: center; color: #666;">No client directives to report</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Pending Tasks -->
+  <section class="pending-tasks">
+    <h2>4. Pending Tasks</h2>
+    <ul class="info-list">
+      <li><strong>Scheduled Task Pending:</strong> {{ form.scheduled_tasks or 'N/A' }}</li>
+      <li><strong>Reports Pending:</strong> {{ form.reports_pending or 'N/A' }}</li>
+      <li><strong>Other Follow-up Tasks:</strong> {{ form.other_tasks or 'N/A' }}</li>
+    </ul>
+  </section>
+
+  <!-- Section 5: Additional Notes -->
+  <section class="additional-notes">
+    <h2>5. Additional Notes</h2>
+    <ul class="info-list">
+      <li><strong>Special Events (planned outages):</strong> {{ form.special_events or 'N/A' }}</li>
+      <li><strong>Safety Concerns (fire, medical, security alerts):</strong> {{ form.safety_concerns or 'N/A' }}</li>
+      <li><strong>Outgoing Operator Notes:</strong> {{ form.outgoing_notes or 'N/A' }}</li>
+      <li><strong>Incoming Operator Notes:</strong> {{ form.incoming_notes or 'N/A' }}</li>
+    </ul>
+  </section>
+
+  <!-- Section 6: Confirmation -->
+  <section class="signatures">
+    <h2>6. Confirmation</h2>
+    <div class="signature-container">
+      <div class="signature-box">
+        <p><strong>Outgoing Operator:</strong> {{ form.outgoing_operator }}</p>
+        {% if form.outgoing_signature %}
+        <img src="{{ form.outgoing_signature }}" alt="Outgoing Signature" class="signature-img">
+        {% endif %}
+      </div>
+      <div class="signature-box">
+        <p><strong>Incoming Operator:</strong> {{ form.incoming_operator }}</p>
+        {% if form.incoming_signature %}
+        <img src="{{ form.incoming_signature }}" alt="Incoming Signature" class="signature-img">
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</body>
+</html>

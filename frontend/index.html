@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift Handover Form Generator</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SHIFT HANDOVER FORM</h1>
+            <p class="subtitle">Complete the form below to generate your shift handover PDF</p>
+        </header>
+
+        <form id="handoverForm">
+            <!-- General Information -->
+            <section class="form-section">
+                <h2>General Information</h2>
+                <div class="form-group">
+                    <label for="handover_datetime">Date & Time of Handover *</label>
+                    <input type="datetime-local" id="handover_datetime" name="handover_datetime" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Shift *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="shift" value="morning" required>
+                            Morning (6:00-14:00)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="shift" value="afternoon">
+                            Afternoon (14:00-22:00)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="shift" value="night">
+                            Night (22:00-6:00)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="outgoing_operator">Outgoing Operator *</label>
+                    <input type="text" id="outgoing_operator" name="outgoing_operator" required placeholder="Enter operator name">
+                </div>
+
+                <div class="form-group">
+                    <label for="incoming_operator">Incoming Operator *</label>
+                    <input type="text" id="incoming_operator" name="incoming_operator" required placeholder="Enter operator name">
+                </div>
+            </section>
+
+            <!-- Section 1: System Status -->
+            <section class="form-section">
+                <h2>1. System Status</h2>
+                <div class="form-group">
+                    <label for="vms_status">VMS Server Status *</label>
+                    <select id="vms_status" name="vms_status" required>
+                        <option value="">Select status</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Issue">Issue</option>
+                        <option value="Shutdown">Shutdown</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cameras_online">Number of Cameras Online</label>
+                        <input type="number" id="cameras_online" name="cameras_online" min="0" value="0" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="cameras_offline">Number of Cameras Offline</label>
+                        <input type="number" id="cameras_offline" name="cameras_offline" min="0" value="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cameras_with_issues">Cameras with Issues (list camera IDs/locations)</label>
+                    <textarea id="cameras_with_issues" name="cameras_with_issues" rows="3" placeholder="e.g., Camera 5, Camera 12, Main entrance camera"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="network_status">Network Status *</label>
+                    <select id="network_status" name="network_status" required>
+                        <option value="">Select status</option>
+                        <option value="Stable">Stable</option>
+                        <option value="Unstable">Unstable</option>
+                        <option value="Shutdown">Shutdown</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Section 2: Current Incidents and Alerts -->
+            <section class="form-section">
+                <h2>2. Current Incidents and Alerts</h2>
+                <div id="incidents-container">
+                    <!-- Incidents will be added dynamically -->
+                </div>
+                <button type="button" class="btn-secondary" onclick="addIncident()">+ Add Incident</button>
+            </section>
+
+            <!-- Section 3: Client Directives & Special Requests -->
+            <section class="form-section">
+                <h2>3. Client Directives & Special Requests</h2>
+                <div id="directives-container">
+                    <!-- Directives will be added dynamically -->
+                </div>
+                <button type="button" class="btn-secondary" onclick="addDirective()">+ Add Directive</button>
+            </section>
+
+            <!-- Section 4: Pending Tasks -->
+            <section class="form-section">
+                <h2>4. Pending Tasks</h2>
+                <div class="form-group">
+                    <label for="scheduled_tasks">Scheduled Task Pending</label>
+                    <textarea id="scheduled_tasks" name="scheduled_tasks" rows="3" placeholder="List any scheduled tasks"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="reports_pending">Reports Pending</label>
+                    <textarea id="reports_pending" name="reports_pending" rows="3" placeholder="List any pending reports"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="other_tasks">Other Follow-up Tasks</label>
+                    <textarea id="other_tasks" name="other_tasks" rows="3" placeholder="List any other tasks"></textarea>
+                </div>
+            </section>
+
+            <!-- Section 5: Additional Notes -->
+            <section class="form-section">
+                <h2>5. Additional Notes</h2>
+                <div class="form-group">
+                    <label for="special_events">Special Events (planned outages)</label>
+                    <textarea id="special_events" name="special_events" rows="2" placeholder="Note any planned outages or special events"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="safety_concerns">Safety Concerns (fire, medical, security alerts)</label>
+                    <textarea id="safety_concerns" name="safety_concerns" rows="2" placeholder="Note any safety concerns"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="outgoing_notes">Outgoing Operator Notes</label>
+                    <textarea id="outgoing_notes" name="outgoing_notes" rows="3" placeholder="Additional notes from outgoing operator"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="incoming_notes">Incoming Operator Notes</label>
+                    <textarea id="incoming_notes" name="incoming_notes" rows="3" placeholder="Additional notes from incoming operator"></textarea>
+                </div>
+            </section>
+
+            <!-- Section 6: Signatures -->
+            <section class="form-section">
+                <h2>6. Confirmation</h2>
+                <div class="signature-row">
+                    <div class="signature-group">
+                        <label>Outgoing Operator Signature *</label>
+                        <canvas id="outgoing-signature-pad" class="signature-pad"></canvas>
+                        <button type="button" class="btn-clear" onclick="clearSignature('outgoing')">Clear</button>
+                    </div>
+
+                    <div class="signature-group">
+                        <label>Incoming Operator Signature *</label>
+                        <canvas id="incoming-signature-pad" class="signature-pad"></canvas>
+                        <button type="button" class="btn-clear" onclick="clearSignature('incoming')">Clear</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="saveDraft()">Save Draft</button>
+                <button type="submit" class="btn-primary">Generate PDF</button>
+            </div>
+        </form>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="/static/js/form-handler.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "handover_datetime": "2024-10-29T14:00:00",
+  "shift": "afternoon",
+  "outgoing_operator": "John Doe",
+  "incoming_operator": "Jane Smith",
+  "vms_status": "Normal",
+  "cameras_online": 50,
+  "cameras_offline": 2,
+  "cameras_with_issues": "Camera 5, Camera 12",
+  "network_status": "Stable",
+  "incidents": [
+    {
+      "id": "INC-001",
+      "description": "Power outage in Zone A",
+      "priority": "High",
+      "status": "Open"
+    }
+  ],
+  "client_directives": [
+    {
+      "client": "ACME Corp",
+      "request_details": "Monthly security report",
+      "due_by": "2024-01-20",
+      "status": "In Progress"
+    }
+  ],
+  "scheduled_tasks": "System backup at 2 AM",
+  "reports_pending": "Weekly incident summary",
+  "other_tasks": "Update camera firmware",
+  "special_events": "Planned maintenance on Sunday",
+  "safety_concerns": "None",
+  "outgoing_notes": "All systems operational",
+  "incoming_notes": "Acknowledged",
+  "outgoing_signature": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "incoming_signature": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+}

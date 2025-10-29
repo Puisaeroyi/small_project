@@ -1,0 +1,10 @@
+{
+  "handover_datetime": "2025-10-29T06:05",
+  "shift": "morning",
+  "outgoing_operator": "Test User",
+  "incoming_operator": "Test User 2",
+  "vms_status": "Normal",
+  "network_status": "Stable",
+  "outgoing_signature": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "incoming_signature": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+}
